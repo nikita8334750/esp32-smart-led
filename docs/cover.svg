@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="180" viewBox="0 0 1040 180" role="img" aria-label="Smart LED">
+<rect width="1040" height="180" rx="18" fill="#101c30"/>
+<g font-family="Verdana, sans-serif">
+<text x="48" y="61" fill="#ffb262" font-size="18" letter-spacing="3">C++ · ESP32 · PLATFORMIO</text>
+<text x="46" y="126" fill="#f7faff" font-size="50" font-weight="bold">Smart LED</text>
+</g>
+<path d="M0 43v14 M12 34v32 M24 25v50 M36 19v62 M48 16v68 M60 16v68 M72 19v62 M84 24v52 M96 30v40 M108 36v28 M120 41v18 M132 43v14 M144 43v14 M156 40v20 M168 35v30 M180 29v42 M192 22v56 M204 17v66 M216 13v74 M228 12v76 M240 15v70 M252 21v58 M264 29v42 M276 38v24 M288 39v22" transform="translate(682 40)" stroke="#ffb262" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

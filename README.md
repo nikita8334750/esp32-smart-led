@@ -1,66 +1,23 @@
-# ESP32 Smart LED Firmware (PlatformIO)
+![Умное освещение](docs/cover.svg)
 
-Прошивка для ESP32 + адресной ленты (WS2812B/SK6812/APA102 архитектурно, текущая сборка настроена под WS2812B) с:
-- сценами, эффектами, ALERT-режимами,
-- автоматизациями (night mode, motion+LDR, circadian, DND),
-- управлением по MQTT и HTTP,
-- OTA, сохранением состояния и ограничением тока.
+# Умное освещение
 
-## Технологический стек
-- Framework: Arduino (ESP32)
-- Build: PlatformIO
-- LED: FastLED
-- JSON: ArduinoJson
-- MQTT: PubSubClient
-- HTTP: встроенный WebServer ESP32
-- OTA: ArduinoOTA
+Управление лентой WS2812B с ESP32. Световые сцены, датчики и сетевые команды через MQTT и HTTP.
 
-> Выбор MQTT библиотеки: `PubSubClient` как самый распространенный и стабильный вариант для ESP32.
+[Исходный код](src/main.cpp) · [Скачать ZIP](https://github.com/nikita8334750/esp32-smart-led/archive/refs/heads/main.zip) · [Каталог проектов](https://github.com/nikita8334750/project-lab)
 
-## Структура проекта
-- `platformio.ini`
-- `src/main.cpp`
-- `src/core/*`
-- `src/led/*`
-- `src/net/*`
-- `src/automation/*`
-- `src/storage/*`
-- `include/*`
-- `secrets.example.h`
+## Подготовка контроллера
 
-## Конфигурация
-1. Скопируйте `secrets.example.h` в `secrets.h`:
-   ```bash
-   cp secrets.example.h secrets.h
-   ```
-2. Заполните Wi-Fi доступы в `secrets.h`.
-3. При необходимости отредактируйте параметры в `include/config.h`:
-   - LED pin/count/type (в коде драйвер FastLED сейчас WS2812B),
-   - MQTT broker/base topic,
-   - GPIO кнопки/PIR/LDR,
-   - лимит тока (`MAX_CURRENT_MA`),
-   - timezone/NTP.
+Сборка [esp32dev](platformio.ini) использует Arduino и FastLED. Сначала проверьте параметры своей платы в [config.h](include/config.h).
 
-## Сборка и прошивка
-```bash
-pio run
-```
+1. Скопируйте [secrets.example.h](secrets.example.h) в `include/secrets.h` и заполните параметры Wi-Fi.
+2. Укажите GPIO, число светодиодов и ограничение тока. Проверьте адрес брокера и базовую тему MQTT.
+3. В терминале PlatformIO выполните `pio run`. После успешной сборки подключите плату и выполните `pio run -t upload`.
+4. Откройте последовательный монитор командой `pio device monitor` со скоростью 115200 бод.
 
-Прошивка на устройство:
-```bash
-pio run -t upload
-```
+## Управление
 
-Монитор порта:
-```bash
-pio device monitor
-```
-
-## State machine и приоритеты
-Состояния: `OFF / ON / TRANSITION / EFFECT / ALERT / SLEEP`.
-
-Приоритет источников:
-`ALERT > Manual > Automation > Default`
+Приоритет команд от высшего к низшему — оповещение, ручное управление, автоматизация, настройки по умолчанию.
 
 ## Сцены
 1. Off
