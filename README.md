@@ -6,6 +6,17 @@
 
 [Исходный код](src/main.cpp) · [Скачать ZIP](https://github.com/nikita8334750/esp32-smart-led/archive/refs/heads/main.zip) · [Каталог проектов](https://github.com/nikita8334750/project-lab)
 
+[![CI](https://github.com/nikita8334750/esp32-smart-led/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nikita8334750/esp32-smart-led/actions/workflows/ci.yml) · [MIT](LICENSE) · [Релизы](https://github.com/nikita8334750/esp32-smart-led/releases)
+
+## Как это работает
+
+```mermaid
+flowchart LR
+    A["Команда MQTT"] --> B["контроллер"] --> C["выбор сцены"] --> D["FastLED"]
+```
+
+Сборка использует шаблон настроек. Проверку датчиков, питания и цвета светодиодов выполняют отдельно на плате.
+
 ## Подготовка контроллера
 
 Сборка [esp32dev](platformio.ini) использует Arduino и FastLED. Сначала проверьте параметры своей платы в [config.h](include/config.h).
