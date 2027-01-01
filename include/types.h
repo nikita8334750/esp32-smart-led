@@ -12,7 +12,7 @@ enum class ControllerState : uint8_t {
 };
 
 enum class SourcePriority : uint8_t {
-  DEFAULT = 0,
+  BASELINE = 0,
   AUTOMATION = 1,
   MANUAL = 2,
   ALERT = 3
