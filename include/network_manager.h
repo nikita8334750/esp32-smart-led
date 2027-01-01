@@ -8,7 +8,7 @@
 
 class CoreController;
 
-class NetworkManager {
+class LedNetworkManager {
 public:
   void begin(CoreController *core);
   void update(uint32_t nowMs);

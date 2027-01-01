@@ -25,7 +25,7 @@ const char *stateName(ControllerState s) {
 }
 } // namespace
 
-void NetworkManager::begin(CoreController *core) {
+void LedNetworkManager::begin(CoreController *core) {
   core_ = core;
   WiFi.mode(WIFI_STA);
   mqtt_.setServer(cfg::MQTT_BROKER, cfg::MQTT_PORT);
@@ -37,7 +37,7 @@ void NetworkManager::begin(CoreController *core) {
   server_.begin();
 }
 
-void NetworkManager::ensureWiFi(uint32_t nowMs) {
+void LedNetworkManager::ensureWiFi(uint32_t nowMs) {
   if (WiFi.status() == WL_CONNECTED) return;
   if (nowMs - lastWifiAttempt_ < cfg::WIFI_RECONNECT_MS) return;
   lastWifiAttempt_ = nowMs;
@@ -45,7 +45,7 @@ void NetworkManager::ensureWiFi(uint32_t nowMs) {
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 }
 
-void NetworkManager::ensureMqtt(uint32_t nowMs) {
+void LedNetworkManager::ensureMqtt(uint32_t nowMs) {
   if (WiFi.status() != WL_CONNECTED) return;
   if (mqtt_.connected()) return;
   if (nowMs - lastMqttAttempt_ < cfg::MQTT_RECONNECT_MS) return;
@@ -61,7 +61,7 @@ void NetworkManager::ensureMqtt(uint32_t nowMs) {
   }
 }
 
-bool NetworkManager::parseSetPayload(const JsonDocument &doc, SceneSettings &out, AlertType &alert) {
+bool LedNetworkManager::parseSetPayload(const JsonDocument &doc, SceneSettings &out, AlertType &alert) {
   out = core_->currentSettings();
   alert = AlertType::NONE;
 
@@ -83,7 +83,7 @@ bool NetworkManager::parseSetPayload(const JsonDocument &doc, SceneSettings &out
   return true;
 }
 
-void NetworkManager::mqttCallback(char *topic, uint8_t *payload, unsigned int length) {
+void LedNetworkManager::mqttCallback(char *topic, uint8_t *payload, unsigned int length) {
   if (String(topic) != topicSet()) return;
   JsonDocument doc;
   DeserializationError err = deserializeJson(doc, payload, length);
@@ -100,7 +100,7 @@ void NetworkManager::mqttCallback(char *topic, uint8_t *payload, unsigned int le
   }
 }
 
-void NetworkManager::setupHttpRoutes() {
+void LedNetworkManager::setupHttpRoutes() {
   server_.on("/state", HTTP_GET, [this]() {
     JsonDocument doc;
     SceneSettings s = core_->currentSettings();
@@ -157,7 +157,7 @@ void NetworkManager::setupHttpRoutes() {
   });
 }
 
-void NetworkManager::update(uint32_t nowMs) {
+void LedNetworkManager::update(uint32_t nowMs) {
   ensureWiFi(nowMs);
   ensureMqtt(nowMs);
   if (mqtt_.connected()) mqtt_.loop();
@@ -165,7 +165,7 @@ void NetworkManager::update(uint32_t nowMs) {
   ArduinoOTA.handle();
 }
 
-void NetworkManager::publishState(const SceneSettings &settings, const RuntimeFlags &flags, ControllerState controllerState, bool force) {
+void LedNetworkManager::publishState(const SceneSettings &settings, const RuntimeFlags &flags, ControllerState controllerState, bool force) {
   uint32_t nowMs = millis();
   if (!mqtt_.connected()) return;
   if (!force && nowMs - lastStatePublish_ < cfg::STATE_PUBLISH_MS) return;

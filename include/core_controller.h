@@ -27,12 +27,12 @@ private:
   LedEngine led_;
   AutomationEngine automation_;
   InputManager input_;
-  NetworkManager network_;
+  LedNetworkManager network_;
 
   SceneSettings active_{};
   SceneSettings manual_{};
   SceneSettings automationScene_{};
-  SourcePriority activePriority_ = SourcePriority::DEFAULT;
+  SourcePriority activePriority_ = SourcePriority::BASELINE;
   ControllerState state_ = ControllerState::OFF;
 
   uint32_t lastSaveRequestMs_ = 0;
